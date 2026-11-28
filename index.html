@@ -1,272 +1,899 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090d16">
-<meta name="description" content="WARDALJIBEE TECH LAB - مختبر تقني عربي لمعلومات أجهزة سامسونج وملاحظات التوافق.">
-<title>مختبر التقني wardaljibee | Samsung Tech Lab</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#090d16;--card:#111827;--panel:#0b1220;--line:#273449;--blue:#3b82f6;--green:#10b981;--purple:#8b5cf6;--text:#f3f4f6;--muted:#a5b0c0;--amber:#fbbf24}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;line-height:1.75}
-a{color:inherit}button,input,select{font:inherit}
-#progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--green));z-index:200}
-nav{position:sticky;top:0;z-index:100;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px;background:#090d16ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-nav a{padding:6px 14px;border:1px solid #ffffff18;border-radius:22px;text-decoration:none;font-weight:700;background:#ffffff08}
-nav a:hover,nav a.active{border-color:var(--blue);color:#7db5ff;background:#3b82f622}
-header{position:relative;overflow:hidden;text-align:center;padding:58px 18px 38px;background:radial-gradient(circle at 85% 5%,#1e3a65 0,transparent 42%),radial-gradient(circle at 10% 100%,#064e3b66 0,transparent 35%),var(--bg);border-bottom:1px solid var(--blue)}
-.brand{display:inline-block;padding:7px 17px;border:1px solid #60a5fa66;border-radius:30px;color:#bfdbfe;background:#3b82f622;font:800 .85rem ui-monospace,monospace;letter-spacing:1px}
-.dot{display:inline-block;width:9px;height:9px;margin-left:8px;background:#34d399;border-radius:50%;box-shadow:0 0 12px #34d399}
-h1{font-size:clamp(2rem,6vw,3rem);line-height:1.25;margin:20px 0 12px;background:linear-gradient(90deg,#60a5fa,#34d399);color:transparent;background-clip:text}
-header p{max-width:720px;margin:auto;color:var(--muted);font-size:1.12rem}
-.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0}
-.btn,.actions a{border:0;border-radius:10px;padding:11px 18px;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:800;cursor:pointer}
-.btn.secondary,.actions a.secondary{background:#202b3c;border:1px solid #ffffff22}
-.terminal{max-width:650px;margin:24px auto 0;padding:17px;text-align:left;direction:ltr;background:#050810;border:1px solid var(--line);border-radius:14px;color:#6ee7b7;font: .9rem/1.8 ui-monospace,monospace;box-shadow:0 15px 40px #0007}
-.terminal .warning{color:var(--amber)}.terminal .dim{color:#8792a4}
-.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-.stat{min-width:110px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#111827bb}
-.stat b{display:block;color:#60a5fa;font-size:1.7rem}.stat span{color:var(--muted);font-size:.9rem}
-main{max-width:1050px;margin:30px auto;padding:0 15px}
-.section-title{text-align:center;color:#60a5fa;font-size:1.7rem;margin:42px 0 20px}
-.kicker{text-align:center;color:#34d399;font-size:.8rem;font-weight:800;letter-spacing:1px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
-.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:16px}
-.card h3{margin:0 0 10px;color:#7db5ff}.muted,.small{color:var(--muted)}.small{font-size:.88rem}
-.pill{display:inline-block;background:#3b82f622;color:#93c5fd;border-radius:20px;padding:4px 11px;font-size:.82rem;font-weight:700}
-.spec{display:grid;grid-template-columns:110px 1fr;gap:0 10px;margin:12px 0}
-.spec dt,.spec dd{padding:7px 0;border-bottom:1px solid var(--line);margin:0}.spec dt{color:var(--muted)}
-.search-input,.select{width:100%;padding:12px;background:#080e19;color:#fff;border:1px solid #3a4960;border-radius:9px;margin:8px 0}
-.result{padding:14px;margin-top:12px;background:var(--panel);border:1px solid var(--blue);border-radius:10px}
-.command{display:block;direction:ltr;text-align:left;overflow-wrap:anywhere;background:#050810;color:#93c5fd;padding:10px;border-radius:8px;margin:10px 0;font: .85rem/1.6 ui-monospace,monospace}
-.case{background:var(--panel);border:1px solid #273449;border-radius:10px;padding:14px}
-.case h3{font-size:1.05rem}.case p{margin:5px 0;color:#cbd5e1}
-.copy{background:#238636;color:white;border:0;border-radius:7px;padding:8px 13px;cursor:pointer}
-.links{display:flex;flex-direction:column;gap:10px}
-.links a{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;border-radius:9px;background:linear-gradient(90deg,#1d4ed8,#2563eb);text-decoration:none;font-weight:700}
-.links a.green{background:linear-gradient(90deg,#047857,#10b981)}
-table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line)}th{background:#1f2937;color:#7db5ff}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
-details{border:1px solid var(--line);border-radius:10px;margin:9px 0;background:#ffffff05}
-summary{padding:13px 15px;cursor:pointer;color:#7db5ff;font-weight:700}
-details p{padding:0 15px 13px;margin:0;color:#d1d5db}
-.notice{border:1px solid #d69e25;background:#f59e0b18;color:#fcd477;padding:14px;border-radius:10px;margin:16px 0}
-footer{text-align:center;border-top:1px solid var(--line);padding:24px;color:var(--muted);margin-top:35px}
-.hidden{display:none!important}
-@media(max-width:540px){header{padding:42px 14px 30px}main{padding:0 12px}.card,.panel{padding:16px}nav{gap:5px}nav a{font-size:.85rem;padding:5px 10px}.spec{grid-template-columns:95px 1fr}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مختبر التقني wardaljibee | Samsung Tech Lab</title>
+  <style>
+    :root {
+      --bg-dark: #06090f;
+      --card-bg: rgba(15, 20, 32, 0.85);
+      --accent: #ff2a5f;
+      --accent-glow: rgba(255, 42, 95, 0.45);
+      --text-main: #f0f6fc;
+      --text-muted: #8b949e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #neuralCanvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    header {
+      text-align: center;
+      padding: 45px 20px 25px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background: linear-gradient(180deg, rgba(10,14,24,0.9) 0%, transparent 100%);
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 18px var(--accent-glow);
+      animation: pulseGlow 2.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 8px var(--accent-glow); }
+      to { box-shadow: 0 0 24px var(--accent-glow); }
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fff, var(--accent), #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 4s linear infinite;
+    }
+
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+
+    header p { color: var(--text-muted); max-width: 650px; margin: 0 auto 20px; font-size: 15px; }
+
+    .stats-bar { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 22px;
+      border-radius: 14px;
+      font-size: 14px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s;
+    }
+    .stat-box:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .stat-box strong { color: var(--accent); font-size: 18px; margin-left: 6px; }
+
+    .container { max-width: 1050px; margin: 0 auto; padding: 25px 20px; }
+
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--card-bg);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+    .search-box:focus { border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+
+    .theme-bar {
+      display: flex; gap: 10px; align-items: center;
+      background: var(--card-bg); padding: 9px 16px;
+      border-radius: 14px; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .theme-dot { width: 20px; height: 20px; border-radius: 50%; cursor: pointer; border: 2px solid #fff; transition: 0.25s; }
+    .theme-dot:hover { transform: scale(1.25); }
+
+    /* مساعد الذكاء الاصطناعي المدمج */
+    .ai-assistant-box {
+      background: linear-gradient(145deg, rgba(20, 26, 42, 0.92), rgba(12, 16, 26, 0.95));
+      border: 1px solid var(--accent);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 35px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), inset 0 0 20px var(--accent-glow);
+      backdrop-filter: blur(16px);
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .ai-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .ai-orb {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 15px var(--accent);
+      animation: orbBeat 1.4s infinite alternate;
+    }
+
+    @keyframes orbBeat {
+      from { transform: scale(0.85); opacity: 0.7; }
+      to { transform: scale(1.25); opacity: 1; }
+    }
+
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .ai-chip {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .ai-chip:hover {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    .ai-chat-window {
+      background: rgba(6, 9, 15, 0.85);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 15px;
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-size: 14px;
+      max-width: 88%;
+      animation: fadeMsg 0.3s ease forwards;
+    }
+
+    @keyframes fadeMsg {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-ai {
+      background: rgba(255, 255, 255, 0.05);
+      border-right: 3px solid var(--accent);
+      align-self: flex-start;
+      color: #e6edf3;
+    }
+
+    .msg-user {
+      background: var(--accent);
+      color: #fff;
+      align-self: flex-end;
+      font-weight: 500;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .ai-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(6, 9, 15, 0.9);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .ai-input:focus { border-color: var(--accent); }
+
+    .ai-send-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0 22px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+    .ai-send-btn:hover { transform: scale(1.04); filter: brightness(1.15); }
+
+    /* التبويبات */
+    .phone-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 25px; }
+    .tab-btn {
+      background: var(--card-bg); color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 20px; border-radius: 14px; cursor: pointer; font-weight: bold; font-size: 14px;
+      backdrop-filter: blur(12px); transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .tab-btn:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 6px 18px var(--accent-glow); }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: transparent; box-shadow: 0 0 25px var(--accent-glow); }
+
+    /* قسم الهاتف المستقل */
+    .phone-section {
+      display: none; background: var(--card-bg); border: 1px solid var(--accent);
+      border-radius: 22px; padding: 28px; backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      animation: popIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .phone-section.active { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center; }
+    @media (max-width: 750px) { .phone-section.active { grid-template-columns: 1fr; text-align: center; } }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(25px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* مجسم الهاتف 3D مع خط مسح ليزري */
+    .phone-3d-wrap { perspective: 1000px; display: flex; justify-content: center; }
+    .phone-mockup {
+      width: 175px; height: 320px; border-radius: 28px; background: linear-gradient(145deg, #161b26, #090c12);
+      border: 3px solid #2d3548; box-shadow: 0 15px 35px rgba(0,0,0,0.85), inset 0 0 18px var(--accent-glow);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 16px;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease; transform-style: preserve-3d;
+      position: relative; overflow: hidden;
+    }
+    .phone-mockup::after {
+      content: ""; position: absolute; top: -100%; left: 0; width: 100%; height: 45%;
+      background: linear-gradient(to bottom, transparent, var(--accent-glow), transparent);
+      animation: scanLine 3.5s infinite linear; pointer-events: none;
+    }
+    @keyframes scanLine { 0% { top: -50%; } 100% { top: 120%; } }
+
+    .phone-notch { width: 55px; height: 5px; background: #2d3548; border-radius: 10px; margin: 0 auto; }
+    .phone-screen-ui {
+      text-align: center; transform: translateZ(28px);
+      background: rgba(255,255,255,0.04); padding: 15px 8px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .phone-badge { background: var(--accent); color: #fff; font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: bold; }
+
+    /* المواصفات الدقيقة */
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; text-align: right; }
+    .spec-item {
+      background: rgba(0, 0, 0, 0.5); padding: 12px 14px; border-radius: 12px;
+      border-right: 3px solid var(--accent); transition: 0.25s;
+    }
+    .spec-item:hover { transform: translateX(-5px); background: rgba(255, 255, 255, 0.06); }
+    .spec-label { font-size: 11px; color: var(--text-muted); display: block; }
+    .spec-val { font-size: 13.5px; font-weight: bold; color: #fff; margin-top: 3px; display: block; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .glow-link {
+      background: rgba(255, 255, 255, 0.05); color: var(--accent); border: 1px solid var(--accent);
+      padding: 10px 18px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: bold;
+      transition: all 0.3s ease; cursor: pointer; display: inline-block;
+    }
+    .glow-link:hover { background: var(--accent); color: #fff; box-shadow: 0 0 20px var(--accent-glow); transform: scale(1.04); }
+
+    /* العناوين والبطاقات */
+    .section-title { margin: 45px 0 18px; color: var(--accent); font-size: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .lab-card {
+      background: var(--card-bg); padding: 18px; border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px);
+      transition: all 0.35s ease; position: relative; overflow: hidden;
+    }
+    .lab-card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 12px 28px rgba(0,0,0,0.6), 0 0 15px var(--accent-glow); }
+    .tool-tag {
+      position: absolute; top: 14px; left: 14px; font-size: 11px; padding: 3px 9px;
+      border-radius: 8px; background: rgba(255,255,255,0.08); color: var(--accent); font-weight: bold;
+    }
+    .lab-card h4 { color: #fff; margin-bottom: 8px; font-size: 16px; padding-left: 65px; }
+    .lab-card p { color: var(--text-muted); font-size: 13.5px; }
+
+    /* الجدول الهندسي */
+    .table-wrap { overflow-x: auto; background: var(--card-bg); border-radius: 16px; border: 1px solid rgba(255,255,255,0.08); }
+    table { width: 100%; border-collapse: collapse; text-align: right; font-size: 13.5px; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { background: rgba(255,255,255,0.04); color: var(--accent); }
+    tr:hover { background: rgba(255,255,255,0.03); }
+
+    /* مولد الأوامر */
+    select.lab-select {
+      width: 100%; padding: 12px; border-radius: 10px; background: #0a0e17; color: #fff;
+      border: 1px solid rgba(255,255,255,0.15); margin-bottom: 12px; font-size: 14px; outline: none;
+    }
+    code {
+      display: block; background: #090d16; padding: 11px; border-radius: 10px; direction: ltr;
+      text-align: left; color: #79c0ff; margin: 10px 0; font-size: 12.5px; overflow-x: auto; border: 1px solid #1f2428;
+    }
+
+    footer { text-align: center; padding: 35px 20px; color: var(--text-muted); font-size: 13px; border-top: 1px solid rgba(255,255,255,0.07); margin-top: 50px; }
+  </style>
 </head>
 <body>
-<div id="progress"></div>
-<nav aria-label="التنقل الرئيسي">
-<a href="#devices">الأجهزة</a><a href="#downloads">التحميلات</a><a href="#comparison">المقارنة</a><a href="#tools">أدوات المختبر</a><a href="#cases">حلول الأعطال</a><a href="#faq">الأسئلة الشائعة</a>
-</nav>
-<header id="top">
-<div class="brand"><span class="dot"></span>WARDALJIBEE · TECH LAB</div>
-<h1>مختبر التقني wardaljibee</h1>
-<p>مساحة تقنية متخصصة لأجهزة سامسونج: مواصفات، مقارنة، مصادر، فاحص معلومات أولي، وملاحظات توافق قبل أي تعديل.</p>
-<div class="actions"><a href="#devices">استكشف الأجهزة</a><a class="secondary" href="#downloads">مركز المصادر</a></div>
-<div class="terminal">
-<div class="dim">&gt; wardaljibee --device-lab</div>
-<div>[info] Galaxy A30 · SM-A305F</div>
-<div>[info] Galaxy J7 Prime · on7xelte</div>
-<div class="warning">[check] Verify exact model before downloads</div>
-<div>[ready] Research workspace loaded</div>
-<div class="dim" dir="rtl" style="text-align:right;margin-top:8px">واجهة معلوماتية فقط · لا تتصل بالهاتف ولا تنفذ عمليات تفليش</div>
-</div>
-<div class="stats">
-<div class="stat"><b>5</b><span>أجهزة في الفهرس</span></div>
-<div class="stat"><b>4</b><span>أدوات تفاعلية</span></div>
-<div class="stat"><b>6</b><span>أقسام رئيسية</span></div>
-</div>
-</header>
 
-<main>
-<section id="devices">
-<p class="kicker">DEVICE DATABASE</p><h2 class="section-title">قاعدة الأجهزة</h2>
-<div class="grid">
-<article class="card searchable">
-<span class="pill">الجهاز الأساسي</span><h3>Samsung Galaxy A30</h3>
-<dl class="spec"><dt>الموديل</dt><dd>SM-A305F</dd><dt>المعالج</dt><dd>Exynos 7904</dd><dt>الشاشة</dt><dd>6.4 إنش Super AMOLED</dd><dt>البطارية</dt><dd>4000 mAh</dd><dt>النظام الرسمي</dt><dd>وصل إلى Android 11</dd></dl>
-<p class="small">تحقق من رقم الطراز الكامل وإصدار محمّل الإقلاع قبل اختيار أي ملف.</p>
-</article>
-<article class="card searchable">
-<span class="pill">J7 Prime</span><h3>Samsung Galaxy J7 Prime</h3>
-<dl class="spec"><dt>الموديل</dt><dd>SM-G610F</dd><dt>الاسم الرمزي</dt><dd>on7xelte</dd><dt>المعالج</dt><dd>Exynos 7870</dd><dt>الشاشة</dt><dd>5.5 إنش Full HD</dd><dt>البطارية</dt><dd>3300 mAh</dd><dt>النظام الرسمي</dt><dd>حتى Android 8.1 لبعض النسخ</dd></dl>
-<p class="small">توجد اختلافات بين نسخ المناطق والطرازات؛ لا تعتمد على الاسم التجاري وحده.</p>
-</article>
-<article class="card searchable">
-<h3>Samsung Galaxy J4+</h3>
-<dl class="spec"><dt>الموديل</dt><dd>SM-J415F</dd><dt>المعالج</dt><dd>Snapdragon 425/450 حسب النسخة والسوق</dd><dt>ملاحظة</dt><dd>تحقق من رقم الطراز والمنصة قبل اختيار GSI أو Recovery.</dd></dl>
-</article>
-<article class="card searchable">
-<h3>Samsung Galaxy J7 2015</h3>
-<dl class="spec"><dt>الموديل</dt><dd>SM-J700H / SM-J700F</dd><dt>الاسم الرمزي</dt><dd>j7elte (تحقق من النسخة)</dd><dt>ملاحظة</dt><dd>لا تفترض تطابق ملفات H وF. تحقق من بنية النظام ودعم المطوّر.</dd></dl>
-</article>
-<article class="card searchable">
-<h3>Samsung Galaxy A20s</h3>
-<dl class="spec"><dt>الموديل</dt><dd>SM-A207F</dd><dt>المعالج</dt><dd>Snapdragon 450</dd><dt>ملاحظة</dt><dd>تحقق من نسخة التخزين وإصدار النظام ودعم البناء المحدد.</dd></dl>
-</article>
-</div>
-</section>
+  <canvas id="neuralCanvas"></canvas>
 
-<section id="downloads">
-<p class="kicker">TRUSTED SOURCES</p><h2 class="section-title">مركز المصادر والتحميل</h2>
-<div class="grid">
-<div class="card"><h3>ملفات Galaxy A30</h3><div class="links">
-<a href="https://www.google.com/search?q=Samsung+Galaxy+A30+SM-A305F+TWRP+XDA" target="_blank" rel="noopener">البحث عن Recovery متوافق <span>بحث</span></a>
-<a href="https://www.google.com/search?q=site%3Axdaforums.com+SM-A305F+ROM" target="_blank" rel="noopener">رومات A30 على XDA <span>XDA</span></a>
-</div><p class="small">روابط بحث وليست ملفات مضمونة. طابق الطراز وإصدار البوتلودر.</p></div>
-<div class="card"><h3>ملفات J7 Prime</h3><div class="links">
-<a class="green" href="https://www.google.com/search?q=on7xelte+SM-G610F+TWRP" target="_blank" rel="noopener">البحث عن Recovery <span>بحث</span></a>
-<a href="https://www.google.com/search?q=site%3Axdaforums.com+on7xelte+ROM" target="_blank" rel="noopener">رومات J7 Prime على XDA <span>XDA</span></a>
-</div><p class="small">تأكد من دعم SM-G610F تحديداً قبل استخدام أي ملف.</p></div>
-<div class="card"><h3>مراجع عامة</h3><div class="links">
-<a href="https://github.com/topjohnwu/Magisk/releases" target="_blank" rel="noopener">Magisk <span>GitHub</span></a>
-<a class="green" href="https://developer.samsung.com/android-usb-driver" target="_blank" rel="noopener">تعريف USB من Samsung <span>رسمي</span></a>
-</div></div>
-</div>
-</section>
+  <header>
+    <div class="badge-top">WARDALJIBEE · TECH LAB AI</div>
+    <h1>مختبر التقني wardaljibee</h1>
+    <p>المرجع الهندسي الذكي لتعديل هواتف سامسونج، مساعد الذكاء الاصطناعي لحل الأعطال، وأدوات التفليش.</p>
+    <div class="stats-bar">
+      <div class="stat-box"><strong>5</strong> أجهزة دقيقة</div>
+      <div class="stat-box"><strong>AI</strong> مساعد ذكي مدمج</div>
+      <div class="stat-box"><strong>10</strong> أدوات تفليش</div>
+    </div>
+  </header>
 
-<section id="comparison">
-<p class="kicker">DEVICE COMPARISON</p><h2 class="section-title">مقارنة سريعة</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>المعيار</th><th>Galaxy A30</th><th>Galaxy J7 Prime</th></tr></thead>
-<tbody>
-<tr><td>سنة الإطلاق</td><td>2019</td><td>2016</td></tr>
-<tr><td>الشاشة</td><td>6.4 إنش AMOLED</td><td>5.5 إنش Full HD</td></tr>
-<tr><td>البطارية</td><td>4000 mAh</td><td>3300 mAh</td></tr>
-<tr><td>النظام الرسمي الأحدث</td><td>Android 11</td><td>Android 8.1 لبعض النسخ</td></tr>
-<tr><td>المجتمع التقني</td><td>رومات وبورتات غير رسمية</td><td>رومات وبورتات غير رسمية</td></tr>
-</tbody></table></div>
-</section>
+  <div class="container">
+    <div class="top-controls">
+      <input type="text" id="labSearch" class="search-box" placeholder="🔍 ابحث عن أداة، معالج، مسار بلوك، أو حل..." onkeyup="filterLab()">
+      <div class="theme-bar">
+        <span style="font-size:12px; color:var(--text-muted);">الإضاءة:</span>
+        <div class="theme-dot" style="background:#ff2a5f;" onclick="setTheme('#ff2a5f', 'rgba(255, 42, 95, 0.45)')" title="أحمر ناري"></div>
+        <div class="theme-dot" style="background:#00d2ff;" onclick="setTheme('#00d2ff', 'rgba(0, 210, 255, 0.45)')" title="أزرق سماوي"></div>
+        <div class="theme-dot" style="background:#00e676;" onclick="setTheme('#00e676', 'rgba(0, 230, 118, 0.45)')" title="أخضر تقني"></div>
+        <div class="theme-dot" style="background:#b388ff;" onclick="setTheme('#b388ff', 'rgba(179, 136, 255, 0.45)')" title="بنفسجي نيون"></div>
+      </div>
+    </div>
 
-<section id="tools">
-<p class="kicker">LAB UTILITIES</p><h2 class="section-title">أدوات المختبر</h2>
-<div class="panel">
-<h3>🔍 البحث الفوري في المختبر</h3>
-<input id="labSearch" class="search-input" type="search" placeholder="ابحث عن جهاز أو خطأ أو Recovery أو Termux...">
-<p id="searchStatus" class="small">يعرض البحث بطاقات الأجهزة وحلول الأعطال المطابقة.</p>
-</div>
-<div class="panel">
-<h3>📱 فاحص معلومات التوافق الأولي</h3>
-<label for="deviceCheck">اختر موديل الهاتف:</label>
-<select id="deviceCheck" class="select">
-<option value="">-- اختر الجهاز --</option>
-<option value="a30">Galaxy A30 · SM-A305F</option>
-<option value="j7p">Galaxy J7 Prime · SM-G610F</option>
-<option value="j4p">Galaxy J4+ · SM-J415F</option>
-<option value="j715">Galaxy J7 2015 · SM-J700H/F</option>
-<option value="a20s">Galaxy A20s · SM-A207F</option>
-</select>
-<div id="compatResult" class="result" hidden aria-live="polite"></div>
-<p class="small">الفاحص يعرض ملاحظات أولية ولا يؤكد نجاح الإقلاع أو توافق ملف ROM/Recovery بعينه. يلزم الرجوع إلى تعليمات مطوّر الملف.</p>
-</div>
-<div class="panel">
-<h3>💻 أوامر معلومات Termux للقراءة فقط</h3>
-<div class="grid">
-<div class="case">
-<strong>قراءة حالة قفل البوتلودر (قد لا تتوفر القيمة على كل الأجهزة)</strong>
-<code class="command" id="cmd1">getprop ro.boot.flash.locked</code>
-<button class="copy" data-copy="cmd1" type="button">نسخ الأمر</button>
-</div>
-<div class="case">
-<strong>قراءة معلومات إصدار أندرويد</strong>
-<code class="command" id="cmd2">getprop ro.build.version.release</code>
-<button class="copy" data-copy="cmd2" type="button">نسخ الأمر</button>
-</div>
-<div class="case">
-<strong>قراءة النطاق الأساسي</strong>
-<code class="command" id="cmd3">getprop gsm.version.baseband</code>
-<button class="copy" data-copy="cmd3" type="button">نسخ الأمر</button>
-</div>
-</div>
-<p class="small">هذه أوامر استعلام فقط. لا يحتوي الموقع على أوامر كتابة أقسام أو تفليش أو تعديل boot؛ تنفيذ أوامر الأقسام الخاطئة قد يعطل الهاتف أو يمسح بياناته.</p>
-</div>
-</section>
+    <!-- أداة الذكاء الاصطناعي المدمجة لحل مشاكل الهواتف -->
+    <div class="ai-assistant-box">
+      <div class="ai-header">
+        <div class="ai-title">
+          <div class="ai-orb"></div>
+          <span>مساعد الذكاء الاصطناعي للمختبر (Wardaljibee AI)</span>
+        </div>
+        <span style="font-size:12px; color:var(--text-muted);">تشخيص فوري لأعطال السوفتوير والتفليش</span>
+      </div>
 
-<section id="cases">
-<p class="kicker">TROUBLESHOOTING NOTES</p><h2 class="section-title">تجارب المختبر وحلول الأعطال</h2>
-<div class="grid" id="labCases">
-<article class="case searchable"><h3>⚠️ Vendor في الأجهزة القديمة</h3><p>لا تفترض وجود قسم Vendor منفصل أو إمكانية إنشائه بملف ZIP. طريقة التقسيم تختلف حسب الجهاز والبناء. لا تستخدم ملفات تقسيم إلا إذا كانت موصى بها صراحةً للطراز الدقيق ومعها طريقة استعادة موثوقة.</p></article>
-<article class="case searchable"><h3>🔌 التعديل دون كمبيوتر</h3><p>وجود OTG أو Termux لا يعني أن الهاتف يستطيع تفليش أي جهاز. تحقق من دعم الطراز والأداة وصلاحياتها قبل الاعتماد عليها.</p></article>
-<article class="case searchable"><h3>📱 Galaxy J4+ · SM-J415F</h3><p>تحقق من الاسم الرمزي والمنصة وإصدار النظام قبل اختيار GSI أو Recovery. لا تعتمد على اسم قريب فقط.</p></article>
-<article class="case searchable"><h3>📱 Galaxy J7 2015 · SM-J700H/F</h3><p>توجد فروق بين نسخ H وF. اختر ملفات مطابقة للطراز والبنية التي يذكرها المطوّر.</p></article>
-<article class="case searchable"><h3>🔁 Bootloop بعد تعديل النظام</h3><p>لا تكرر تجربة ملفات عشوائية. سجّل رقم الطراز واسم الملف وإصدار النظام، ثم ارجع إلى تعليمات المطوّر أو فني موثوق مع الحفاظ على بياناتك قدر الإمكان.</p></article>
-<article class="case searchable"><h3>📶 مشاكل الشبكة بعد ROM</h3><p>راجع تقارير البناء نفسه عن المكالمات وبيانات الهاتف وVoLTE. لا تفترض أن نجاح الإقلاع يعني أن الاتصالات تعمل.</p></article>
-</div>
-</section>
+      <div class="ai-chips">
+        <span class="ai-chip" onclick="askPreset('الهاتف عالق على الشعار Bootloop بعد تفليش روم')">🔁 حل Bootloop</span>
+        <span class="ai-chip" onclick="askPreset('مشكلة لم يتم التسجيل على الشبكة واختفاء IMEI')">📶 إصلاح الشبكة و IMEI</span>
+        <span class="ai-chip" onclick="askPreset('خطأ Vendor في J7 Prime أثناء تثبيت روم حديث')">⚠️ مشكلة Vendor</span>
+        <span class="ai-chip" onclick="askPreset('البصمة لا تعمل بعد تثبيت بورت One UI')">👆 إصلاح البصمة</span>
+        <span class="ai-chip" onclick="askPreset('تشفير البيانات وفشل قراءة الذاكرة في TWRP')">🔐 فك تشفير TWRP</span>
+        <span class="ai-chip" onclick="askPreset('كيفية التفليش عبر الهاتف بدون كمبيوتر باستخدام OTG')">🔌 تفليش بدون كمبيوتر</span>
+      </div>
 
-<section id="guide">
-<p class="kicker">SAFE PREPARATION</p><h2 class="section-title">دليل التحضير للتعديل</h2>
-<div class="panel">
-<ol>
-<li><b>تحديد رقم الطراز الكامل:</b> من الإعدادات ثم حول الهاتف.</li>
-<li><b>تسجيل إصدار البرنامج والبوتلودر:</b> احتفظ بالمعلومات قبل أي تغيير.</li>
-<li><b>قراءة موضوع المطوّر:</b> تحقق من الأجهزة المدعومة والأخطاء المعروفة وآخر تحديث.</li>
-<li><b>حماية البيانات:</b> انسخ الصور والملفات وجهات الاتصال إلى مكان مستقل.</li>
-<li><b>التأكد من خطة الاستعادة:</b> لا تبدأ إذا لم تكن تعرف كيف تستعيد النظام المطابق لطرازك.</li>
-</ol>
-<div class="notice">تنبيه: لا تستخدم ملف TWRP أو Boot أو PIT لمجرد أنه يحمل اسم الجهاز. يجب أن يطابق رقم الطراز الدقيق وتعليمات المطوّر. لا توجد وصفة واحدة تصلح لكل نسخ سامسونج.</div>
-</div>
-</section>
+      <div class="ai-chat-window" id="aiChat">
+        <div class="msg msg-ai">
+          مرحباً بك في <b>مختبر التقني wardaljibee</b>! اكتب مشكلتك التقنية (مثل: توقف البصمة، Bootloop، اختفاء الشبكة، أو استفسار عن جهاز معين) وسأعطيك الحل الهندسي فوراً.
+        </div>
+      </div>
 
-<section id="faq">
-<p class="kicker">FAQ</p><h2 class="section-title">الأسئلة الشائعة</h2>
-<details><summary>هل فاحص التوافق يضمن أن الروم سيقلع؟</summary><p>لا. هو مرجع أولي فقط. قرار التوافق يحتاج اسم البناء ورقم الطراز وإصدار البوتلودر وملاحظات المطوّر.</p></details>
-<details><summary>لماذا قد لا يعمل TWRP على جهازي؟</summary><p>قد يكون ملف الريكفري غير مخصص للطراز أو إصدار النظام أو طريقة التثبيت. لا تستخدم ملفاً عشوائياً من جهاز مشابه.</p></details>
-<details><summary>هل ظهور شعار الإقلاع يعني أن الروم يعمل بالكامل؟</summary><p>لا. يجب أيضاً التحقق من الشبكة والمكالمات والكاميرا والصوت والواي فاي والبصمة إن كانت مدعومة.</p></details>
-<details><summary>هل هذا الموقع ينفذ أوامر على الهاتف؟</summary><p>لا. الموقع واجهة معلوماتية مستقلة، ولا يتصل بالهاتف ولا ينفذ تفليشاً أو روتاً.</p></details>
-</section>
-<div class="actions"><a href="#top">العودة إلى الأعلى ↑</a></div>
-</main>
-<footer>© 2026 WARDALJIBEE TECH LAB · مرجع معلوماتي مستقل لأجهزة Samsung</footer>
-<script>
-(function(){
-const search=document.getElementById('labSearch');
-const cards=[...document.querySelectorAll('.searchable')];
-const status=document.getElementById('searchStatus');
-search.addEventListener('input',()=>{
- const q=search.value.trim().toLocaleLowerCase();let count=0;
- cards.forEach(card=>{const match=!q||card.textContent.toLocaleLowerCase().includes(q);card.classList.toggle('hidden',!match);if(match)count++;});
- status.textContent=q?`عدد النتائج المطابقة: ${count}`:'يعرض البحث بطاقات الأجهزة وحلول الأعطال المطابقة.';
-});
-const info={
- a30:['Galaxy A30 · SM-A305F','تحقق من نسخة الجهاز وإصدار البوتلودر. دعم One UI أو Android 15/16 يختلف حسب البورت المحدد، ولا يمكن تأكيد الإقلاع من اسم الجهاز فقط.'],
- j7p:['Galaxy J7 Prime · SM-G610F','الاسم الرمزي الشائع on7xelte. تحقق من متطلبات البناء وتقسيم الأقسام وإصدار الريكفري الذي يوصي به المطوّر.'],
- j4p:['Galaxy J4+ · SM-J415F','تحقق من الاسم الرمزي والمنصة ودعم Treble في إصدار النظام الحالي قبل اختيار GSI أو Recovery.'],
- j715:['Galaxy J7 2015 · SM-J700H/F','توجد فروق بين نسخ H وF. تحقق من الطراز وبنية النظام المدعومة، ولا تستخدم ملفاً لمجرد أنه يحمل اسماً مشابهاً.'],
- a20s:['Galaxy A20s · SM-A207F','تحقق من نسخة التخزين والمنطقة وإصدار البوتلودر ودعم البناء المحدد قبل تنزيل أي ملف.']
-};
-const select=document.getElementById('deviceCheck'),result=document.getElementById('compatResult');
-select.addEventListener('change',()=>{
- const d=info[select.value];result.hidden=!d;
- result.textContent=d?`${d[0]}: ${d[1]}`:'';
-});
-document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
- const text=document.getElementById(btn.dataset.copy).textContent;
- try{await navigator.clipboard.writeText(text);btn.textContent='تم النسخ ✓';}
- catch(e){btn.textContent='تعذر النسخ';}
- setTimeout(()=>btn.textContent='نسخ الأمر',1800);
-}));
-const progress=document.getElementById('progress');
-addEventListener('scroll',()=>{
- const max=document.documentElement.scrollHeight-innerHeight;
- progress.style.width=(max>0?scrollY/max*100:0)+'%';
-},{passive:true});
-const sections=[...document.querySelectorAll('main section[id]')],nav=[...document.querySelectorAll('nav a')];
-if('IntersectionObserver'in window){
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting)nav.forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id));
- }),{rootMargin:'-35% 0px -55% 0px'});
- sections.forEach(s=>observer.observe(s));
-}
-})();
-</script>
+      <div class="ai-input-row">
+        <input type="text" id="aiInput" class="ai-input" placeholder="اكتب مشكلتك هنا... مثلاً: جهازي A30 عالق على الشعار" onkeypress="if(event.key==='Enter') sendAI()">
+        <button class="ai-send-btn" onclick="sendAI()">تحليل وحل ⚡</button>
+      </div>
+    </div>
+
+    <!-- أزرار أقسام الهواتف -->
+    <div class="phone-tabs">
+      <button class="tab-btn active" onclick="openPhone('a30', this)">📱 Galaxy A30</button>
+      <button class="tab-btn" onclick="openPhone('j7p', this)">⚡ Galaxy J7 Prime</button>
+      <button class="tab-btn" onclick="openPhone('j4p', this)">🔥 Galaxy J4+</button>
+      <button class="tab-btn" onclick="openPhone('j715', this)">🛡️ Galaxy J7 2015</button>
+      <button class="tab-btn" onclick="openPhone('a20s', this)">🔋 Galaxy A20s</button>
+    </div>
+
+    <!-- 1. Galaxy A30 -->
+    <div id="a30" class="phone-section active">
+      <div class="phone-3d-wrap">
+        <div class="phone-mockup" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-ui">
+            <span class="phone-badge">a30dd · Exynos 7904</span>
+            <h4 style="margin:10px 0 4px; color:#fff;">Galaxy A30</h4>
+            <small style="color:var(--accent);">SM-A305F / FN / G</small>
+            <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">6.4" FHD+ sAMOLED<br>ARMv8.2-A (64-bit)<br>Treble: A-Only / VNDK</p>
+          </div>
+          <div style="font-size:10px; color:var(--text-muted); text-align:center;">WARDALJIBEE LAB</div>
+        </div>
+      </div>
+      <div>
+        <h2 style="color:var(--accent);">Samsung Galaxy A30 <span style="font-size:14px; color:var(--text-muted);">(SM-A305F · a30dd)</span></h2>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">الشريحة والمعالج</span><span class="spec-val">Exynos 7904 (2x A73 + 6x A53)</span></div>
+          <div class="spec-item"><span class="spec-label">معالج الرسوميات والذاكرة</span><span class="spec-val">Mali-G71 MP2 · LPDDR4X</span></div>
+          <div class="spec-item"><span class="spec-label">الريكفري المعتمد</span><span class="spec-val">OrangeFox R11.1 / TWRP 3.7</span></div>
+          <div class="spec-item"><span class="spec-label">دعم Treble والتقسيم</span><span class="spec-val">يدعم Vendor أصلي + SAR</span></div>
+          <div class="spec-item"><span class="spec-label">مسار بلوك البوت</span><span class="spec-val" style="font-size:11.5px; direction:ltr;">/dev/block/platform/13500000.dwmmc0/by-name/BOOT</span></div>
+          <div class="spec-item"><span class="spec-label">أقوى التعديلات</span><span class="spec-val">بورتات One UI 6.1 & One UI 7</span></div>
+        </div>
+        <div class="action-row">
+          <a href="https://xdaforums.com/c/samsung-galaxy-a30.8654/" target="_blank" class="glow-link">🚀 رومات وكيرنلات A30</a>
+          <a href="https://twrp.me/samsung/samsunggalaxya30.html" target="_blank" class="glow-link">📥 ريكفري TWRP</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Galaxy J7 Prime -->
+    <div id="j7p" class="phone-section">
+      <div class="phone-3d-wrap">
+        <div class="phone-mockup" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-ui">
+            <span class="phone-badge">on7xelte · Exynos 7870</span>
+            <h4 style="margin:10px 0 4px; color:#fff;">J7 Prime</h4>
+            <small style="color:var(--accent);">SM-G610F / M / Y</small>
+            <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">5.5" PLS TFT FHD<br>Octa 1.6GHz (64-bit)<br>Needs Vendor Repartition</p>
+          </div>
+          <div style="font-size:10px; color:var(--text-muted); text-align:center;">WARDALJIBEE LAB</div>
+        </div>
+      </div>
+      <div>
+        <h2 style="color:var(--accent);">Samsung Galaxy J7 Prime <span style="font-size:14px; color:var(--text-muted);">(SM-G610F · on7xelte)</span></h2>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">الشريحة والمعالج</span><span class="spec-val">Exynos 7870 Octa (8x Cortex-A53)</span></div>
+          <div class="spec-item"><span class="spec-label">معالج الرسوميات والذاكرة</span><span class="spec-val">Mali-T830 MP1 · LPDDR3</span></div>
+          <div class="spec-item"><span class="spec-label">الريكفري المعتمد</span><span class="spec-val">TWRP 3.7.0 / OrangeFox R11</span></div>
+          <div class="spec-item"><span class="spec-label">هندسة التقسيم</span><span class="spec-val">يحتاج Create Vendor لتشغيل One UI</span></div>
+          <div class="spec-item"><span class="spec-label">مسار بلوك البوت</span><span class="spec-val" style="font-size:11.5px; direction:ltr;">/dev/block/platform/13540000.dwmmc0/by-name/BOOT</span></div>
+          <div class="spec-item"><span class="spec-label">البصمة والهاردوير</span><span class="spec-val">مستشعر أمامي سريع مدعوم بالكامل</span></div>
+        </div>
+        <div class="action-row">
+          <a href="https://xdaforums.com/c/samsung-galaxy-j7.4660/" target="_blank" class="glow-link">🚀 رومات وبورتات J7 Prime</a>
+          <a href="https://twrp.me/samsung/samsunggalaxyj7prime.html" target="_blank" class="glow-link">📥 ريكفري TWRP</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Galaxy J4+ -->
+    <div id="j4p" class="phone-section">
+      <div class="phone-3d-wrap">
+        <div class="phone-mockup" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-ui">
+            <span class="phone-badge">j4primelte · MSM8917</span>
+            <h4 style="margin:10px 0 4px; color:#fff;">Galaxy J4+</h4>
+            <small style="color:var(--accent);">SM-J415F / FN / G</small>
+            <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">6.0" IPS HD+<br>ARM64 Binder64<br>Treble GSI Supported</p>
+          </div>
+          <div style="font-size:10px; color:var(--text-muted); text-align:center;">WARDALJIBEE LAB</div>
+        </div>
+      </div>
+      <div>
+        <h2 style="color:var(--accent);">Samsung Galaxy J4+ <span style="font-size:14px; color:var(--text-muted);">(SM-J415F · j4primelte)</span></h2>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">الشريحة والمعالج</span><span class="spec-val">Snapdragon 425 / 450 (64-bit)</span></div>
+          <div class="spec-item"><span class="spec-label">معالج الرسوميات</span><span class="spec-val">Adreno 308 / Adreno 506</span></div>
+          <div class="spec-item"><span class="spec-label">الريكفري المعتمد</span><span class="spec-val">TWRP المخصص لـ j4primelte</span></div>
+          <div class="spec-item"><span class="spec-label">دعم Treble</span><span class="spec-val">يدعم GSI (ARM64 A-Only / AB)</span></div>
+          <div class="spec-item"><span class="spec-label">مسار بلوك البوت</span><span class="spec-val" style="font-size:11.5px; direction:ltr;">/dev/block/bootdevice/by-name/boot</span></div>
+          <div class="spec-item"><span class="spec-label">ملاحظة التشفير</span><span class="spec-val">يلزم ملف Disable Force Encryption</span></div>
+        </div>
+        <div class="action-row">
+          <a href="https://xdaforums.com/f/samsung-galaxy-j4-roms-kernels-recoveries-ot.8323/" target="_blank" class="glow-link">🚀 قسم J4+ على XDA</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Galaxy J7 2015 -->
+    <div id="j715" class="phone-section">
+      <div class="phone-3d-wrap">
+        <div class="phone-mockup" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-ui">
+            <span class="phone-badge">j7elte · Exynos 7580</span>
+            <h4 style="margin:10px 0 4px; color:#fff;">J7 (2015)</h4>
+            <small style="color:var(--accent);">SM-J700H / F / M</small>
+            <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">5.5" Super AMOLED<br>32-bit Userspace<br>Legacy Partition</p>
+          </div>
+          <div style="font-size:10px; color:var(--text-muted); text-align:center;">WARDALJIBEE LAB</div>
+        </div>
+      </div>
+      <div>
+        <h2 style="color:var(--accent);">Samsung Galaxy J7 2015 <span style="font-size:14px; color:var(--text-muted);">(SM-J700H/F · j7elte)</span></h2>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">الشريحة والمعالج</span><span class="spec-val">Exynos 7580 Octa (1.5GHz)</span></div>
+          <div class="spec-item"><span class="spec-label">المعمارية والنظام</span><span class="spec-val">32-bit ARMv7 (لا يقبل 64-bit)</span></div>
+          <div class="spec-item"><span class="spec-label">الريكفري المعتمد</span><span class="spec-val">TWRP 3.1.1-0 (لمس مستقر)</span></div>
+          <div class="spec-item"><span class="spec-label">الفرق بين H و F</span><span class="spec-val">J700H (3G) · J700F (4G LTE)</span></div>
+          <div class="spec-item"><span class="spec-label">مسار بلوك البوت</span><span class="spec-val" style="font-size:11.5px; direction:ltr;">/dev/block/platform/13540000.dwmmc0/by-name/BOOT</span></div>
+          <div class="spec-item"><span class="spec-label">أفضل التعديلات</span><span class="spec-val">رومات Debloated Android 7 / 9</span></div>
+        </div>
+        <div class="action-row">
+          <a href="https://xdaforums.com/c/samsung-galaxy-j7.4660/" target="_blank" class="glow-link">🚀 قسم J7 2015 على XDA</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Galaxy A20s -->
+    <div id="a20s" class="phone-section">
+      <div class="phone-3d-wrap">
+        <div class="phone-mockup" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)">
+          <div class="phone-notch"></div>
+          <div class="phone-screen-ui">
+            <span class="phone-badge">a20s · SDM450</span>
+            <h4 style="margin:10px 0 4px; color:#fff;">Galaxy A20s</h4>
+            <small style="color:var(--accent);">SM-A207F / M</small>
+            <p style="font-size:10px; color:var(--text-muted); margin-top:8px;">6.5" IPS HD+<br>ARM64 · Adreno 506<br>15W Fast Charge</p>
+          </div>
+          <div style="font-size:10px; color:var(--text-muted); text-align:center;">WARDALJIBEE LAB</div>
+        </div>
+      </div>
+      <div>
+        <h2 style="color:var(--accent);">Samsung Galaxy A20s <span style="font-size:14px; color:var(--text-muted);">(SM-A207F · a20s)</span></h2>
+        <div class="specs-grid">
+          <div class="spec-item"><span class="spec-label">الشريحة والمعالج</span><span class="spec-val">Snapdragon 450 (8x Cortex-A53)</span></div>
+          <div class="spec-item"><span class="spec-label">معالج الرسوميات</span><span class="spec-val">Adreno 506 (650MHz)</span></div>
+          <div class="spec-item"><span class="spec-label">الريكفري المعتمد</span><span class="spec-val">PBRP (PitchBlack) / TWRP</span></div>
+          <div class="spec-item"><span class="spec-label">دعم Treble</span><span class="spec-val">يدعم GSI ARM64 (System-as-Root)</span></div>
+          <div class="spec-item"><span class="spec-label">مسار بلوك البوت</span><span class="spec-val" style="font-size:11.5px; direction:ltr;">/dev/block/bootdevice/by-name/boot</span></div>
+          <div class="spec-item"><span class="spec-label">البطارية والشحن</span><span class="spec-val">4000 mAh · شحن سريع 15W</span></div>
+        </div>
+        <div class="action-row">
+          <a href="https://xdaforums.com/f/samsung-galaxy-a20s-roms-kernels-recoveries-ot.9765/" target="_blank" class="glow-link">🚀 قسم A20s على XDA</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- جدول المقارنة الهندسية -->
+    <h3 class="section-title">📊 جدول المقارنة الهندسية الشامل</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الجهاز</th>
+            <th>الموديل والرمز</th>
+            <th>المعالج</th>
+            <th>المعمارية</th>
+            <th>دعم Treble</th>
+            <th>الريكفري الأنسب</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Galaxy A30</strong></td>
+            <td>SM-A305F (a30dd)</td>
+            <td>Exynos 7904</td>
+            <td>64-bit</td>
+            <td>نعم (أصلي)</td>
+            <td>OrangeFox R11</td>
+          </tr>
+          <tr>
+            <td><strong>Galaxy J7 Prime</strong></td>
+            <td>SM-G610F (on7xelte)</td>
+            <td>Exynos 7870</td>
+            <td>64-bit</td>
+            <td>عبر Create Vendor</td>
+            <td>TWRP 3.7.0</td>
+          </tr>
+          <tr>
+            <td><strong>Galaxy J4+</strong></td>
+            <td>SM-J415F (j4primelte)</td>
+            <td>Snapdragon 425/450</td>
+            <td>64-bit</td>
+            <td>نعم (GSI)</td>
+            <td>TWRP</td>
+          </tr>
+          <tr>
+            <td><strong>Galaxy J7 2015</strong></td>
+            <td>SM-J700H/F (j7elte)</td>
+            <td>Exynos 7580</td>
+            <td>32-bit</td>
+            <td>لا يدعم</td>
+            <td>TWRP 3.1.1</td>
+          </tr>
+          <tr>
+            <td><strong>Galaxy A20s</strong></td>
+            <td>SM-A207F (a20s)</td>
+            <td>Snapdragon 450</td>
+            <td>64-bit</td>
+            <td>نعم (SAR GSI)</td>
+            <td>PBRP / TWRP</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- مشاريع وتجارب المختبر الحصرية -->
+    <h3 class="section-title">🚀 مشاريع وتجارب المختبر الحصرية</h3>
+    <div class="cards-grid">
+      <div class="lab-card searchable">
+        <span class="tool-tag">مشروع خاص</span>
+        <h4>ريكفري Mi Ward المطور</h4>
+        <p>واجهة ريكفري مخصصة بتصميم أحمر ناري ودعم كامل للمس السريع وإدارة الأقسام للأجهزة المعدلة.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">بورتات</span>
+        <h4>تجارب One UI 6 & 7</h4>
+        <p>تشغيل واجهات سامسونج الحديثة على أجهزة مثل Galaxy A30 مع تحسين استهلاك الرام وتثبيت الأداء.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">تعديل هاردوير</span>
+        <h4>تطوير التبريد والطاقة</h4>
+        <p>تجارب دمج البطاريات عالية السعة وأنظمة التبريد للحفاظ على استقرار المعالج أثناء الضغط العالي.</p>
+      </div>
+    </div>
+
+    <!-- مولد أوامر Termux الذكي -->
+    <h3 class="section-title">💻 مولد أوامر Termux الذكي</h3>
+    <div class="lab-card">
+      <p style="margin-bottom:10px;">اختر القسم المطلوب لتوليد أمر السحب الاحتياطي بصلاحيات الروت:</p>
+      <select id="partSelect" class="lab-select" onchange="genCmd()">
+        <option value="boot">قسم الإقلاع (boot.img)</option>
+        <option value="recovery">قسم الريكفري (recovery.img)</option>
+        <option value="vendor">قسم الفيندور (vendor.img)</option>
+        <option value="vbmeta">قسم التحقق (vbmeta.img)</option>
+        <option value="efs">قسم الشبكة والـ IMEI (efs.img)</option>
+      </select>
+      <code id="generatedCode">su -c "dd if=/dev/block/by-name/boot of=/sdcard/boot_backup.img"</code>
+      <button class="glow-link" onclick="copyText('generatedCode', this)">نسخ الأمر الجاهز</button>
+    </div>
+
+    <!-- موسوعة أدوات التفليش الكاملة -->
+    <h3 class="section-title">🛠️ موسوعة أدوات التفليش الكاملة (PC & Mobile)</h3>
+    <div class="cards-grid">
+      <div class="lab-card searchable">
+        <span class="tool-tag">كمبيوتر</span>
+        <h4>Odin3 (النسخة المعدلة Patched)</h4>
+        <p>الأداة الرسمية لتفليش رومات سامسونج ذات الـ 4 ملفات (BL, AP, CP, CSC) وتجاوز فحص التوقيع.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">مفتوح المصدر</span>
+        <h4>Heimdall Suite</h4>
+        <p>بديل Odin يعمل على Linux و Windows و Termux لتفليش أقسام سامسونج عبر بروتوكول Loke.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">صيانة</span>
+        <h4>SamFw FRP & Flash Tool</h4>
+        <p>أداة شاملة لقراءة معلومات الجهاز، تغيير CSC، الدخول لوضع Download، وتفليش الرومات.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">بدون كمبيوتر</span>
+        <h4>Termux + Heimdall / DD</h4>
+        <p>استخدام كابل OTG مع Termux لتفليش الريكفري أو سحب نسخ احتياطية للأقسام مباشرة من هاتف آخر.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">بدون كمبيوتر</span>
+        <h4>Bugjaeger Mobile ADB</h4>
+        <p>تطبيق أندرويد يتيح إرسال أوامر ADB و Fastboot وتفليش ملفات IMG عبر كابل OTG بسهولة.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">أداة متقدمة</span>
+        <h4>Eros Tool Mobile</h4>
+        <p>أداة متخصصة للتعامل مع أوضاع السوفتوير وإدارة عمليات التفليش والصيانة السريعة للهواتف.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">ريكفري</span>
+        <h4>TWRP (TeamWin Recovery)</h4>
+        <p>الريكفري المعدل الأشهر لتثبيت ملفات ZIP، أخذ نسخ Nandroid كاملة، وتعديل ملفات النظام.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">ريكفري</span>
+        <h4>OrangeFox Recovery</h4>
+        <p>ريكفري متطور بواجهة عصرية يدعم تثبيت التحديثات التلقائية، فك التشفير، ومدير ملفات مدمج.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">روت</span>
+        <h4>Magisk (Root & Modules)</h4>
+        <p>نظام الروت بدون تعديل قسم النظام (Systemless) مع دعم الإضافات وإخفاء الروت عن التطبيقات.</p>
+      </div>
+      <div class="lab-card searchable">
+        <span class="tool-tag">سطر أوامر</span>
+        <h4>ADB & Fastboot Platform Tools</h4>
+        <p>حزمة جوجل الأساسية للتحكم بالهاتف، سحب سجلات الأخطاء (Logcat)، وتفليش صور النظام.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 WARDALJIBEE TECH LAB · جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    // 1. قاعدة معرفة الذكاء الاصطناعي المدمج
+    const aiKnowledge = [
+      {
+        keys: ['bootloop', 'شعار', 'عالق', 'يعيد', 'اقلاع', 'إقلاع', 'يشتغل'],
+        reply: '🔁 <b>حل مشكلة Bootloop (التعليق على الشعار):</b><br>1. ادخل إلى الريكفري (TWRP / OrangeFox) وقم بعمل <b>Format Data</b> ثم اكتب كلمة <code>yes</code>.<br>2. إذا كنت قد ثبتّ بورت One UI حديث، تأكد من تفليش ملف <b>Permissiver</b> أو <b>Disable Force Encryption</b>.<br>3. في حال استمرار المشكلة، تأكد أن الكيرنل (Kernel) متوافق مع إصدار أندرويد الروم وليس أقدم منه.'
+      },
+      {
+        keys: ['شبكة', 'imei', 'اتصال', 'تسجيل', 'مكالمات', 'سريال', 'baseband', 'نطاق'],
+        reply: '📶 <b>إصلاح مشكلة الشبكة واختفاء IMEI:</b><br>1. افحص النطاق الأساسي عبر أمر <code>getprop gsm.version.baseband</code>؛ إذا ظهر <i>Unknown</i> فهذا يعني تلف ملفات المودم.<br>2. قم بتفليش ملف المودم الرسمي (<b>CP</b>) المطابق لحماية جهازك عبر Odin.<br>3. إذا كان الهاتف معدلاً ويظهر رقم IMEI سليم لكن لا يسجل على الشبكة، ستحتاج لتطبيق <b>Network Patch</b> الخاص بإصدار الأندرويد المثبت.'
+      },
+      {
+        keys: ['vendor', 'فيندور', 'j7 prime', 'g610', 'تقسيم', 'repartition'],
+        reply: '⚠️ <b>حل مشكلة قسم Vendor في الأجهزة القديمة (مثل J7 Prime):</b><br>1. الأجهزة القديمة لا تملك قسم Vendor منفصل في الذاكرة.<br>2. لتشغيل رومات One UI الحديثة، يجب أولاً تفليش ملف <b>Create_Vendor.zip</b> من الريكفري ليقتطع مساحة من System ويحولها إلى Vendor.<br>3. بعد التفليش، أعد تشغيل الريكفري (Reboot Recovery) قبل تثبيت الروم.'
+      },
+      {
+        keys: ['بصمة', 'fingerprint', 'اصبع', 'إصبع'],
+        reply: '👆 <b>حل مشكلة توقف البصمة في البورتات:</b><br>1. تأكد أن كيرنل الروم يدعم مستشعر البصمة الخاص بهاتفك (مثلاً Exynos 7904 لـ A30).<br>2. في بورتات One UI 6/7، غالباً تحتاج لتفليش ملف <b>Fingerprint Fix</b> الخاص بالجهاز.<br>3. احذف البصمات القديمة وأعد تسجيلها بعد تثبيت الباتش.'
+      },
+      {
+        keys: ['تشفير', 'encrypt', 'ذاكرة', '0mb', 'داخلية', 'ملفات'],
+        reply: '🔐 <b>حل مشكلة تشفير الذاكرة (0MB) في TWRP:</b><br>1. اذهب إلى <b>Wipe > Format Data</b> واكتب <code>yes</code> (سيحذف الملفات الداخلية).<br>2. قبل إعادة التشغيل للنظام، قم بتفليش ملف <b>Disable_Dm-Verity_ForceEncrypt.zip</b> لمنع النظام من إعادة تشفير الذاكرة عند الإقلاع.'
+      },
+      {
+        keys: ['otg', 'كمبيوتر', 'بدون', 'termux', 'هاتف', 'تيرمكس'],
+        reply: '🔌 <b>التفليش بدون كمبيوتر (عبر هاتف آخر + OTG):</b><br>1. صل الهاتفين بكابل OTG وأدخل الهاتف الهدف في وضع <b>Download Mode</b>.<br>2. استخدم تطبيق <b>Bugjaeger</b> أو أداة <b>Heimdall</b> داخل <b>Termux</b>.<br>3. للتفليش عبر Heimdall اكتب: <code>heimdall flash --RECOVERY recovery.img</code>.'
+      },
+      {
+        keys: ['a30', 'a305'],
+        reply: '📱 <b>نصيحة AI لهاتف Galaxy A30 (SM-A305F):</b><br>أفضل ريكفري مستقر له هو <b>OrangeFox R11.1</b>. يدعم بورتات One UI 6.1 و One UI 7 بكفاءة عالية بشرط مطابقة إصدار الحماية (U1/U2/U3/U4) للبوتلودر.'
+      },
+      {
+        keys: ['j700', '2015', 'j7'],
+        reply: '🛡️ <b>نصيحة AI لهاتف Galaxy J7 2015 (SM-J700H/F):</b><br>انتبه! معمارية النظام هي <b>32-bit</b>، لذلك لا تحاول تثبيت رومات 64-bit عليه. استخدم <b>TWRP 3.1.1</b> لضمان عمل اللمس بسلاسة، واعتمد على رومات سامسونج المخففة (Debloated).'
+      },
+      {
+        keys: ['j4', 'j415', 'a20s', 'a207'],
+        reply: '🔥 <b>نصيحة AI لأجهزة Snapdragon (J4+ و A20s):</b><br>هذه الأجهزة تعمل بمعالجات Snapdragon 425/450 وتدعم مشروع <b>Project Treble</b>. أفضل خيار لها هو رومات <b>GSI (ARM64)</b> الخفيفة مع تفليش ملف تعطيل التشفير بعد التثبيت.'
+      }
+    ];
+
+    function sendAI() {
+      const input = document.getElementById('aiInput');
+      const text = input.value.trim();
+      if (!text) return;
+      addMessage(text, 'user');
+      input.value = '';
+
+      setTimeout(() => {
+        const lower = text.toLowerCase();
+        let matched = aiKnowledge.find(item => item.keys.some(k => lower.includes(k)));
+        if (matched) {
+          addMessage(matched.reply, 'ai');
+        } else {
+          addMessage('🤖 <b>تحليل المختبر:</b> لم يتم العثور على تطابق مباشر لهذا الوصف. جرب ذكر اسم المشكلة بدقة مثل: <i>(Bootloop، الشبكة، البصمة، Vendor، التشفير، OTG)</i> أو اكتب موديل هاتفك (مثل A30 أو J7 Prime).', 'ai');
+        }
+      }, 350);
+    }
+
+    function askPreset(question) {
+      document.getElementById('aiInput').value = question;
+      sendAI();
+    }
+
+    function addMessage(html, sender) {
+      const chat = document.getElementById('aiChat');
+      const div = document.createElement('div');
+      div.className = 'msg ' + (sender === 'user' ? 'msg-user' : 'msg-ai');
+      div.innerHTML = html;
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    // 2. التنقل بين الهواتف
+    function openPhone(id, btn) {
+      document.querySelectorAll('.phone-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 3. تغيير الثيم والشبكة العصبية
+    let particleColor = '#ff2a5f';
+    function setTheme(color, glow) {
+      document.documentElement.style.setProperty('--accent', color);
+      document.documentElement.style.setProperty('--accent-glow', glow);
+      particleColor = color;
+    }
+
+    // 4. تحريك 3D
+    function tilt3D(e, el) {
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `rotateY(${x * 28}deg) rotateX(${-y * 28}deg) scale(1.06)`;
+    }
+    function reset3D(el) { el.style.transform = `rotateY(0deg) rotateX(0deg) scale(1)`; }
+
+    // 5. مولد الأوامر
+    function genCmd() {
+      const part = document.getElementById('partSelect').value;
+      document.getElementById('generatedCode').textContent = `su -c "dd if=/dev/block/by-name/${part} of=/sdcard/${part}_backup.img"`;
+    }
+
+    // 6. البحث والنسخ
+    function filterLab() {
+      const q = document.getElementById('labSearch').value.toLowerCase();
+      document.querySelectorAll('.searchable').forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+      });
+    }
+    function copyText(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent);
+      btn.textContent = 'تم النسخ ✓';
+      setTimeout(() => btn.textContent = 'نسخ الأمر الجاهز', 1800);
+    }
+
+    // 7. خلفية الجزيئات والشبكة العصبية
+    const canvas = document.getElementById('neuralCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65
+      });
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.fillStyle = particleColor;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+
+        for (let j = idx + 1; j < particles.length; j++) {
+          const dx = p.x - particles[j].x, dy = p.y - particles[j].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130) {
+            ctx.strokeStyle = particleColor;
+            ctx.globalAlpha = 1 - dist / 130;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+      });
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+  </script>
 </body>
 </html>
