@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "wardaljibaee-cyber.github",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "wardaljibaee-cyber.github",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "id": "com.maker.ffpro"
+}
