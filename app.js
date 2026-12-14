@@ -7,7 +7,6 @@ let soundEnabled = localStorage.getItem("maker_sound") !== "false";
 
 const $ = id => document.getElementById(id);
 
-// ===================== شاشة الترحيب =====================
 window.addEventListener("load", () => {
     const sBtn = $("soundBtn");
     if (sBtn) sBtn.innerText = soundEnabled ? "🔊 الصوت" : "🔇 صامت";
@@ -21,7 +20,6 @@ window.addEventListener("load", () => {
     }, 1500);
 });
 
-// ===================== مؤثرات صوتية =====================
 let audioCtx = null;
 function getAudioCtx() {
     if (!audioCtx) {
@@ -59,17 +57,11 @@ function toggleSound() {
     if (soundEnabled) playBeep(700, 0.08);
 }
 
-// ===================== الخلفية =====================
-(function() {
-    const savedBg = localStorage.getItem("maker_bg");
-    if (savedBg) applyBgImage(savedBg);
-})();
-
 function setCustomBg(e) {
     const file = e.target.files[0];
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) {
-        showToast("⚠️ الصورة كبيرة! اختر صورة أقل من 2 ميجا");
+        showToast("⚠️ الصورة كبيرة!");
         return;
     }
     const reader = new FileReader();
@@ -89,7 +81,6 @@ function applyBgImage(url) {
     document.body.style.backgroundImage = "linear-gradient(rgba(8,9,13,0.8), rgba(8,9,13,0.92)), url('" + url + "')";
 }
 
-// ===================== التنقل =====================
 function switchTab(tab, btn) {
     playBeep(480);
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
@@ -105,7 +96,6 @@ function switchTab(tab, btn) {
     if (tab === "sensi" && viewState === "brands") showBrands();
 }
 
-// ===================== البراندات =====================
 function showBrands() {
     viewState = "brands";
     currentBrand = "";
@@ -194,7 +184,6 @@ function goBack() {
     else showBrands();
 }
 
-// ===================== البحث =====================
 function handleSearch() {
     var q = $("searchInput").value.trim().toLowerCase();
     $("sensiPanel").style.display = "none";
@@ -227,7 +216,6 @@ function handleSearch() {
     viewState = "search";
 }
 
-// ===================== الحاسبة الذكية =====================
 function generateSmart() {
     playBeep(700);
     var name = $("searchInput").value.trim() || "جهازي";
@@ -249,7 +237,6 @@ function generateSmart() {
     openPhone(phoneData, "حساب الماكر الذكي");
 }
 
-// ===================== الأسماء المزخرفة =====================
 function generateNicks() {
     var raw = $("nickInput").value.trim() || "الماكر";
     var styles = [
@@ -307,7 +294,6 @@ function fallbackCopy(txt) {
     document.body.removeChild(ta);
 }
 
-// ===================== المفضلة =====================
 function toggleFav() {
     playBeep(680);
     if (!currentPhoneData) return;
@@ -361,7 +347,6 @@ function renderFavs() {
     });
 }
 
-// ===================== مختبر السحبة =====================
 (function() {
     var circle = $("fireCircle");
     if (!circle) return;
@@ -395,7 +380,6 @@ function renderFavs() {
     });
 })();
 
-// ===================== مسرع الأداء =====================
 function toggleCheck(el) {
     playBeep(640);
     el.classList.toggle("done");
@@ -404,7 +388,6 @@ function toggleCheck(el) {
     $("boostStatus").innerText = "الجاهزية: " + (count * 20) + "% " + (count === 5 ? "🚀 جاهز للعب!" : "");
 }
 
-// ===================== نسخ / مشاركة =====================
 function copyAll() {
     playBeep(750);
     if (!currentPhoneData) return;
@@ -420,25 +403,6 @@ function copyAll() {
     copyText(txt);
 }
 
-function shareSettings() {
-    playBeep(750);
-    if (!currentPhoneData) return;
-    var lines = [];
-    document.querySelectorAll(".stat-head").forEach(function(e) {
-        lines.push(e.innerText.replace("\n", ": "));
-    });
-    var txt = "🔥 إعدادات الماكر FF PRO لهاتف " + $("pName").innerText + ":\n" +
-              lines.join("\n") + "\n" +
-              "زر الضرب: " + $("vFire").innerText +
-              " | DPI: " + $("vDpi").innerText;
-    if (navigator.share) {
-        navigator.share({ title: "إعدادات الماكر FF PRO", text: txt }).catch(function() {});
-    } else {
-        copyText(txt);
-    }
-}
-
-// ===================== Toast =====================
 function showToast(msg) {
     var t = $("toast");
     t.innerText = msg;
@@ -447,11 +411,4 @@ function showToast(msg) {
     t._timer = setTimeout(function() { t.classList.remove("show"); }, 2300);
 }
 
-// ===================== تشغيل =====================
 showBrands();
-
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function() {
-        navigator.serviceWorker.register("sw.js").catch(function() {});
-    });
-}

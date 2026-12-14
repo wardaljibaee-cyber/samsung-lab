@@ -2,51 +2,43 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>فحص الأخطاء</title>
-<style>
-    body { background: #111; color: #fff; font-family: sans-serif; padding: 20px; direction: ltr; }
-    h2 { color: #ff3b4e; }
-    .error-box { background: #330000; border: 1px solid #ff0000; padding: 15px; border-radius: 8px; margin-bottom: 10px; font-family: monospace; }
-    .success { color: #10b981; font-weight: bold; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>الماكر FF Pro</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h2>جاري فحص الملفات...</h2>
-    <div id="result">انتظر...</div>
 
-    <!-- استدعاء الملفات عشان نفحصها -->
-    <script src="phones.js"></script>
-    <script src="app.js"></script>
+<div id="splash">
+    <div class="splash-logo">🔥 الماكر FF PRO</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p style="color:#8d99ae; font-size:12px; margin-top:10px">جاري تجهيز أدوات المحترفين...</p>
+</div>
 
-    <script>
-        window.addEventListener("error", function (e) {
-            document.getElementById("result").innerHTML = 
-                '<div class="error-box">' +
-                '<strong>❌ وجدنا الخطأ!</strong><br><br>' +
-                '<b>الملف:</b> ' + (e.filename || 'غير معروف') + '<br>' +
-                '<b>السطر:</b> ' + (e.lineno || 'غير معروف') + '<br>' +
-                '<b>الرسالة:</b> ' + (e.message || 'خطأ غير معروف') +
-                '</div>' +
-                '<p>اعمل سكرين شوت لهذه الشاشة وابعتها.</p>';
-        });
+<div class="header">
+    <div class="logo">🔥 الماكر FF PRO</div>
+    <div class="hdr-btns">
+        <button id="soundBtn" class="icon-btn" onclick="toggleSound()">🔊 الصوت</button>
+        <button class="icon-btn" onclick="document.getElementById('bgPicker').click()">🖼️ الخلفية</button>
+    </div>
+    <input type="file" id="bgPicker" accept="image/*" style="display:none" onchange="setCustomBg(event)">
+</div>
 
-        // إذا ما صار أي خطأ بعد ثانيتين، يعني الملفات سليمة
-        setTimeout(() => {
-            if (document.getElementById("result").innerHTML === "انتظر...") {
-                document.getElementById("result").innerHTML = 
-                    '<p class="success">✅ لم يتم العثور على أخطاء برمجية في ملفات الـ JS.</p>' +
-                    '<p>المشكلة قد تكون في ملف manifest.json أو في اتصال الموقع.</p>';
-            }
-        }, 2000);
-    </script>
-</body>
-</html>ze:13px; color:var(--muted)">اختر فئة جهاز <b id="customName" style="color:#fff"></b>:</p>
+<div class="container">
+    <div id="sec-sensi" class="section active">
+        <div class="controls">
+            <button id="backBtn" class="back-btn" onclick="goBack()">➔ رجوع</button>
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث عن هاتفك..." oninput="handleSearch()">
+        </div>
+        <div id="grid" class="grid"></div>
+        
+        <div id="smartBox" class="panel" style="display:none; text-align:center;">
+            <h3 style="color:var(--accent); margin-top:0">⚙️ حاسبة الماكر الذكية</h3>
+            <p style="font-size:13px; color:var(--muted)">اختر فئة جهاز <b id="customName" style="color:#fff"></b>:</p>
             <select id="tierSelect" class="search-input" style="margin-bottom:10px">
-                <option value="low">هاتف ضعيف (2 - 3 GB RAM)</option>
-                <option value="mid" selected>هاتف متوسط (4 - 6 GB RAM)</option>
-                <option value="high">هاتف قوي (8 - 16 GB RAM)</option>
-                <option value="ios">آيفون / آيباد (iOS)</option>
+                <option value="low">هاتف ضعيف</option>
+                <option value="mid" selected>هاتف متوسط</option>
+                <option value="high">هاتف قوي</option>
+                <option value="ios">آيفون</option>
             </select>
             <button class="btn-main" onclick="generateSmart()">⚡ استخراج الحساسية</button>
         </div>
@@ -61,8 +53,8 @@
             </div>
             <div class="mode-tabs">
                 <button class="mode-btn active" onclick="switchWeapon('all', this)">متوازن</button>
-                <button class="mode-btn" onclick="switchWeapon('sg', this)">وان شوت M1887</button>
-                <button class="mode-btn" onclick="switchWeapon('smg', this)">رشاش MP40</button>
+                <button class="mode-btn" onclick="switchWeapon('sg', this)">وان شوت</button>
+                <button class="mode-btn" onclick="switchWeapon('smg', this)">رشاش</button>
             </div>
             <div id="barsBox"></div>
             <div class="extras">
@@ -70,60 +62,31 @@
                 <div class="ex-box"><span class="ex-lbl">DPI</span><span class="ex-val" id="vDpi"></span></div>
                 <div class="ex-box"><span class="ex-lbl">الجرافيك</span><span class="ex-val" id="vGfx"></span></div>
             </div>
-            <button class="btn-main" onclick="copyAll()">📋 نسخ إعدادات الماكر</button>
-            <button class="btn-main" style="background:linear-gradient(90deg,#10b981,#059669); margin-top:8px" onclick="shareSettings()">📤 مشاركة الإعدادات</button>
+            <button class="btn-main" onclick="copyAll()">📋 نسخ الإعدادات</button>
         </div>
     </div>
 
-    <!-- 2. خلطات مهارات الشخصيات -->
     <div id="sec-combos" class="section">
-        <h3 style="margin-top:0; color:var(--accent)">🧬 أقوى خلطات مهارات الشخصيات</h3>
+        <h3 style="margin-top:0; color:var(--accent)">🧬 خلطات الشخصيات</h3>
         <div class="combo-card">
-            <div class="combo-title">⚔️ خلطة الهجوم والرش السريع (Rush)</div>
-            <div class="combo-desc">ممتازة للاشتباكات القريبة والوان شوت داخل المباني:</div>
+            <div class="combo-title">⚔️ خلطة الهجوم (Rush)</div>
             <div class="skills-grid">
-                <div class="skill-tag">🔥 تاتسويا (Tatsuya)</div>
-                <div class="skill-tag">⚡ كيلي (Kelly)</div>
-                <div class="skill-tag">🛡️ جوتا (Jota)</div>
-                <div class="skill-tag">💥 هاياتو (Hayato)</div>
-            </div>
-        </div>
-        <div class="combo-card">
-            <div class="combo-title">🎯 خلطة الهيدشوت والثبات (Headshot)</div>
-            <div class="combo-desc">تزيد دقة الطلقات الأولى وتقلل ارتداد السلاح:</div>
-            <div class="skills-grid">
-                <div class="skill-tag">👁️ ألوك (Alok)</div>
-                <div class="skill-tag">🎯 دي بي (D-Bee)</div>
-                <div class="skill-tag">🔫 لورا (Laura)</div>
-                <div class="skill-tag">🛡️ موكو (Moco)</div>
-            </div>
-        </div>
-        <div class="combo-card">
-            <div class="combo-title">🌀 خلطة الصمود والزون (Rank Push)</div>
-            <div class="combo-desc">لرفع التقييم والبقاء لأطول فترة في الزون الأخير:</div>
-            <div class="skills-grid">
-                <div class="skill-tag">🧠 كاي (K)</div>
-                <div class="skill-tag">❤️ فورد (Ford)</div>
-                <div class="skill-tag">💉 ماكسيم (Maxim)</div>
-                <div class="skill-tag">🛡️ أندرو (Andrew)</div>
+                <div class="skill-tag">تاتسويا</div><div class="skill-tag">كيلي</div><div class="skill-tag">جوتا</div><div class="skill-tag">هاياتو</div>
             </div>
         </div>
     </div>
 
-    <!-- 3. مولد الأسماء المزخرفة -->
     <div id="sec-names" class="section">
         <div class="panel">
-            <h3 style="margin-top:0; color:var(--accent)">✍️ زخرفة أسماء فري فاير</h3>
-            <input type="text" id="nickInput" class="search-input" placeholder="اكتب اسمك هنا (مثال: الماكر أو SAFFAH)..." oninput="generateNicks()">
+            <h3 style="margin-top:0; color:var(--accent)">✍️ زخرفة الأسماء</h3>
+            <input type="text" id="nickInput" class="search-input" placeholder="اكتب اسمك..." oninput="generateNicks()">
             <div id="nickResults" style="margin-top:15px"></div>
         </div>
     </div>
 
-    <!-- 4. مختبر سحبة الهيدشوت -->
     <div id="sec-test" class="section">
         <div class="panel" style="text-align:center">
-            <h3 style="margin-top:0; color:var(--accent)">👆 مختبر فحص سحبة الإيم</h3>
-            <p style="font-size:13px; color:var(--muted)">اسحب زر الضرب الأحمر للأعلى بسرعة نحو الرأس:</p>
+            <h3 style="margin-top:0; color:var(--accent)">👆 مختبر السحبة</h3>
             <div class="test-arena" id="arena">
                 <div style="font-size:36px">💀</div>
                 <div id="dragResult" style="font-weight:800; color:var(--green); font-size:14px; margin-top:40px">بانتظار السحبة...</div>
@@ -132,23 +95,17 @@
         </div>
     </div>
 
-    <!-- 5. مسرع الأداء -->
     <div id="sec-boost" class="section">
-        <h3 style="margin-top:0; color:var(--accent)">⚡ قائمة تسريع اللعبة وتقليل اللاق</h3>
+        <h3 style="margin-top:0; color:var(--accent)">⚡ تسريع اللعبة</h3>
         <div class="check-item" onclick="toggleCheck(this)"><span>1. إغلاق التطبيقات في الخلفية</span><span>⬜</span></div>
-        <div class="check-item" onclick="toggleCheck(this)"><span>2. تفعيل 4x MSAA من خيارات المطور</span><span>⬜</span></div>
-        <div class="check-item" onclick="toggleCheck(this)"><span>3. مقياس حركة النافذة على 0.5x</span><span>⬜</span></div>
-        <div class="check-item" onclick="toggleCheck(this)"><span>4. مسح الذاكرة المؤقتة (Cache) للعبة</span><span>⬜</span></div>
-        <div class="check-item" onclick="toggleCheck(this)"><span>5. إيقاف توفير الطاقة أثناء اللعب</span><span>⬜</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><span>2. تفعيل 4x MSAA</span><span>⬜</span></div>
         <div id="boostStatus" style="text-align:center; font-weight:900; color:var(--accent); margin-top:15px">الجاهزية: 0%</div>
     </div>
 
-    <!-- 6. المفضلة -->
     <div id="sec-fav" class="section">
-        <h3 style="margin-top:0; color:var(--accent)">⭐ هواتفي المحفوظة</h3>
+        <h3 style="margin-top:0; color:var(--accent)">⭐ المفضلة</h3>
         <div id="favGrid" class="grid"></div>
     </div>
-
 </div>
 
 <nav class="nav-bar">
@@ -160,7 +117,7 @@
     <button class="nav-item" onclick="switchTab('fav', this)"><span>⭐</span>المفضلة</button>
 </nav>
 
-<div id="toast" class="toast">✅ تم النسخ بنجاح!</div>
+<div id="toast" class="toast">✅ تم النسخ!</div>
 
 <script src="phones.js"></script>
 <script src="app.js"></script>
