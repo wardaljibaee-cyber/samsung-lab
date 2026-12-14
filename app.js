@@ -239,29 +239,69 @@ function generateSmart() {
 
 function generateNicks() {
     var raw = $("nickInput").value.trim() || "الماكر";
+    
     var styles = [
-        "꧁༒☬" + raw + "☬༒꧂",
-        "么" + raw + "亗",
-        "乡" + raw + "乡",
-        "『FF』" + raw + "ツ",
-        "★彡[" + raw + "]彡★",
-        "⚡" + raw + "ˣᴰ⚡",
-        "꧁☠︎₭iℒℒℰℛ☠︎꧂ " + raw,
-        "メ" + raw + "メ"
+        "꧁༒☬" + raw + "☬༒꧂", "꧁༺" + raw + "༻꧂", "꧁☆☬" + raw + "☬☆꧂", "꧁☬" + raw + "☬꧂", "☬" + raw + "☬",
+        "〄" + raw + "〄", "↭" + raw + "↭", "☬༒" + raw + "༒☬", "༺" + raw + "༻", "༼" + raw + "༽", 
+        "☬" + raw + "☬", "༒" + raw + "༒", "꧁༒" + raw + "༒꧂", "❂" + raw + "❂", "✵" + raw + "✵",
+        "🔥" + raw + "🔥", "⚡" + raw + "⚡", "☠" + raw + "☠", "💀" + raw + "💀", "💥" + raw + "💥",
+        "🔪" + raw + "🔪", "🗡" + raw + "🗡", "🩸" + raw + "🩸", "☄" + raw + "☄", "🌋" + raw + "🌋",
+        "★彡[" + raw + "]彡★", "☆" + raw + "☆", "★" + raw + "★", "♡" + raw + "♡", "❤" + raw + "❤",
+        "💖" + raw + "💖", "💔" + raw + "💔", "🌟" + raw + "🌟", "✨" + raw + "✨", "🌠" + raw + "🌠",
+        "么" + raw + "亗", "乡" + raw + "乡", "メ" + raw + "メ", "乂" + raw + "乂", "〆" + raw + "〆",
+        "『" + raw + "』", "「" + raw + "」", "【" + raw + "】", "〖" + raw + "〗", "〘" + raw + "〙",
+        "ツ" + raw + "ツ", "シ" + raw + "シ", "卍" + raw + "卍", "乄" + raw + "乄", "々" + raw + "々",
+        "『FF』" + raw + "ツ", "⚡" + raw + "ˣᴰ⚡", "꧁☠︎₭iℒℒℰℛ☠︎꧂ " + raw, "亗" + raw + "亗", "☬" + raw + "☬",
+        "꧁" + raw + "꧂", "❣" + raw + "❣", "💕" + raw + "💕", "💘" + raw + "💘", "💝" + raw + "💝", 
+        "💟" + raw + "💟", "ღ" + raw + "ღ", "♡" + raw + "♡", "♥" + raw + "♥", "❥" + raw + "❥", 
+        "💓" + raw + "💓", "▁" + raw + "▁", "▂" + raw + "▂", "▃" + raw + "▃", "▄" + raw + "▄", 
+        "▅" + raw + "▅", "▆" + raw + "▆", "▇" + raw + "▇", "█" + raw + "█", "▓" + raw + "▓", 
+        "▒" + raw + "▒", "◢" + raw + "◣", "◤" + raw + "◥", "▲" + raw + "▲", "▼" + raw + "▼", 
+        "◆" + raw + "◆", "◇" + raw + "◇", "■" + raw + "■", "□" + raw + "□", "●" + raw + "●", 
+        "○" + raw + "○", "➤" + raw + "➤", "➔" + raw + "➔", "➔" + raw + "➔", "↔" + raw + "↔", 
+        "↕" + raw + "↕", "⇨" + raw + "⇨", "⇦" + raw + "⇦", "⇧" + raw + "⇧", "⇩" + raw + "⇩", 
+        "➢" + raw + "➢", "♫" + raw + "♫", "♪" + raw + "♪", "♬" + raw + "♬", "🎵" + raw + "🎵", 
+        "🎶" + raw + "🎶", "✿" + raw + "✿", "❀" + raw + "❀", "✾" + raw + "✾", "❁" + raw + "❁", 
+        "❃" + raw + "❃", "🌹" + raw + "🌹", "🌸" + raw + "🌸", "🌺" + raw + "🌺", "🌻" + raw + "🌻", 
+        "🍀" + raw + "🍀", "♔" + raw + "♔", "♕" + raw + "♕", "♖" + raw + "♖", "♗" + raw + "♗", 
+        "♘" + raw + "♘", "♙" + raw + "♙", "👑" + raw + "👑", "💎" + raw + "💎", "🔱" + raw + "🔱", 
+        "🏆" + raw + "🏆"
     ];
 
-    var html = "";
-    for (var i = 0; i < styles.length; i++) {
-        html += '<div class="nick-row">' +
-            '<span class="nick-txt">' + escapeHtml(styles[i]) + '</span>' +
-            '<button class="copy-mini" data-idx="' + i + '">نسخ</button>' +
+    var extraStyles = [];
+    var brackets = [
+        ["【", "】"], ["〖", "〗"], ["『", "』"], ["「", "」"], ["《", "》"], 
+        ["〈", "〉"], ["〔", "〕"], ["〘", "〙"], ["〚", "〛"], ["❪", "❫"]
+    ];
+    var symbols = ["☬", "亗", "〆", "乂", "々", "メ", "彡", "꧁", "꧂", "༒", "༺", "༻", "★", "☆", "⚡", "🔥", "💧", "🌪", "💀", "☠"];
+
+    for (var i = 0; i < brackets.length; i++) {
+        for (var j = 0; j < symbols.length; j++) {
+            extraStyles.push(brackets[i][0] + symbols[j] + raw + symbols[j] + brackets[i][1]);
+            extraStyles.push(brackets[i][0] + symbols[j] + raw + symbols[(j+1)%symbols.length] + brackets[i][1]);
+        }
+    }
+
+    var allStyles = styles.concat(extraStyles);
+
+    var html = '<div style="max-height: 400px; overflow-y: auto; padding-left: 5px; padding-right: 5px;">';
+    for (var i = 0; i < allStyles.length; i++) {
+        if (i > 0 && i % 20 === 0) {
+            html += '<div style="text-align:center; margin: 10px 0; color: var(--accent); font-size: 12px;">--- المزيد ---</div>';
+        }
+
+        html += '<div class="nick-row" style="margin-bottom: 6px; padding: 8px;">' +
+            '<span class="nick-txt" style="font-size: 14px;">' + escapeHtml(allStyles[i]) + '</span>' +
+            '<button class="copy-mini" data-idx="' + i + '" style="padding: 4px 10px; font-size: 11px;">نسخ</button>' +
         '</div>';
     }
+    html += '</div>';
+    
     $("nickResults").innerHTML = html;
 
     var btns = $("nickResults").querySelectorAll(".copy-mini");
     btns.forEach(function(btn, i) {
-        btn.onclick = function() { copyText(styles[i]); };
+        btn.onclick = function() { copyText(allStyles[i]); };
     });
 }
 
